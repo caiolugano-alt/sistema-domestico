@@ -72,7 +72,29 @@ document.getElementById("totalGeral").innerHTML =
 
 }
 
-carregarRelatorio()
+
+// GERAR ANOS AUTOMATICAMENTE
+function preencherFiltroAno() {
+
+const selectAno = document.getElementById("filtroAno");
+
+const anoAtual = new Date().getFullYear();
+
+selectAno.innerHTML = '<option value="">Todos</option>';
+
+for (let ano = 2025; ano <= anoAtual + 64; ano++) {
+
+const opcao = document.createElement("option");
+
+opcao.value = ano;
+opcao.textContent = ano;
+
+selectAno.appendChild(opcao);
+}
+}
+
+preencherFiltroAno();
+carregarRelatorio();
 
 function gerarPDF() {
 window.print()
